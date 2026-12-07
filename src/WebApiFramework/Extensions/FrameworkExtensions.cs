@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using WebApiFramework.Middleware;
 
 namespace WebApiFramework.Extensions;
 
@@ -28,7 +29,10 @@ public static class FrameworkExtensions
     /// Order: CorrelationId -> ErrorHandling -> RequestLogging -> Swagger -> RateLimiting -> Auth -> /health</summary>
     public static WebApplication UseFramework(this WebApplication app)
     {
-        // Member A adds CorrelationId, ErrorHandling, RequestLogging and /health here in later phases.
+        app.UseMiddleware<CorrelationIdMiddleware>();
+        app.UseMiddleware<ErrorHandlingMiddleware>();
+
+        // Member A adds RequestLogging and /health here in a later phase.
 
         // MERGE: app.UseFrameworkSwagger();
         // MERGE: app.UseFrameworkRateLimiting();
