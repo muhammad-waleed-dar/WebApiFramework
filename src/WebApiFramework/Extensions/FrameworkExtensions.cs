@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using WebApiFramework.Filters;
 using WebApiFramework.Middleware;
 
 namespace WebApiFramework.Extensions;
@@ -16,7 +17,11 @@ public static class FrameworkExtensions
         configure?.Invoke(options);
         builder.Services.AddSingleton(options);
 
-        // Member A adds the filters and services here in later phases.
+        // Controllers + the envelope filter (M2). Validation filter is added in a later phase.
+        builder.Services.AddControllers(o =>
+        {
+            o.Filters.Add<EnvelopeFilter>();
+        });
 
         // MERGE: builder.Services.AddFrameworkAuth(options);
         // MERGE: builder.Services.AddFrameworkRateLimiting(options);
