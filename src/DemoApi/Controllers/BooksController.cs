@@ -24,7 +24,8 @@ public class BooksController : ControllerBase
     [ProducesResponseType(typeof(PagedResult<Book>), 200)]
     public async Task<IActionResult> GetAll()
     {
-        return Ok(await _db.Books.ToListAsync());
+        var p = QueryParams.FromRequest(Request);
+        return Ok(await _db.Books.ToPagedResultAsync(p, _options, "id", "title", "year", "price", "authorId"));
     }
 
     [HttpGet("{id}")]

@@ -24,7 +24,8 @@ public class AuthorsController : ControllerBase
     [ProducesResponseType(typeof(PagedResult<Author>), 200)]
     public async Task<IActionResult> GetAll()
     {
-        return Ok(await _db.Authors.ToListAsync());
+        var p = QueryParams.FromRequest(Request);
+        return Ok(await _db.Authors.ToPagedResultAsync(p, _options, "id", "name"));
     }
 
     [HttpGet("{id}")]
