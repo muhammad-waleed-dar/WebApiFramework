@@ -17,11 +17,14 @@ public static class FrameworkExtensions
         configure?.Invoke(options);
         builder.Services.AddSingleton(options);
 
-        // Controllers + the envelope filter (M2). Validation filter is added in a later phase.
+        // Controllers + our filters. We switch off ASP.NET's own automatic 400 response,
+        // so that our ValidationFilter gives the standard error shape instead.
         builder.Services.AddControllers(o =>
         {
             o.Filters.Add<EnvelopeFilter>();
-        });
+            o.Filters.Add<ValidationFilter>();
+        })
+        .ConfigureApiBehaviorOptions(o => o.SuppressModelStateInvalidFilter = true);
 
         // MERGE: builder.Services.AddFrameworkAuth(options);
         // MERGE: builder.Services.AddFrameworkRateLimiting(options);
@@ -30,8 +33,7 @@ public static class FrameworkExtensions
         return builder;
     }
 
-    /// <summary>Activates the framework.
-    /// Order: CorrelationId -> ErrorHandling -> RequestLogging -> Swagger -> RateLimiting -> Auth -> /health</summary>
+    /// <summary>Activates the framework.</summary>
     public static WebApplication UseFramework(this WebApplication app)
     {
         app.UseMiddleware<CorrelationIdMiddleware>();
