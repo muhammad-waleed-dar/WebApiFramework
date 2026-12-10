@@ -20,12 +20,33 @@ public class ValidationFilter : IAsyncActionFilter
             return;
         }
 
+        var paramNames = context.ActionDescriptor.Parameters
+            .Select(p => p.Name)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        // "The request field is required." is binder noise that appears when the body could not be read.
+        bool IsBinderNoise(string key, ModelError e) =>
+            paramNames.Contains(key) &&
+            e.ErrorMessage.EndsWith("field is required.", StringComparison.OrdinalIgnoreCase);
+
+        var hasRealFieldErrors = context.ModelState.Any(entry =>
+            entry.Value is not null &&
+            entry.Value.Errors.Any(e => !IsBinderNoise(entry.Key, e)));
+
         var fields = new List<FieldError>();
         foreach (var entry in context.ModelState)
         {
             if (entry.Value is null) continue;
             foreach (var error in entry.Value.Errors)
             {
+                if (IsBinderNoise(entry.Key, error))
+                {
+                    // Skip it when real field errors are already listed. Otherwise say the body is missing.
+                    if (hasRealFieldErrors) continue;
+                    fields.Add(new FieldError { Field = "body", Message = "Request body is required." });
+                    continue;
+                }
+
                 fields.Add(new FieldError
                 {
                     Field = ToFieldName(entry.Key),
