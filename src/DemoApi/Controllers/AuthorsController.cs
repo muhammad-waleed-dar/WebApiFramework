@@ -9,6 +9,7 @@ namespace DemoApi.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Produces("application/json")]
 public class AuthorsController : ControllerBase
 {
     private readonly AppDbContext _db;
