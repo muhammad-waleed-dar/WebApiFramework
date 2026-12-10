@@ -11,7 +11,8 @@ builder.Services.AddSingleton(options);
 builder.Services.AddControllers();
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseSqlite(builder.Configuration.GetConnectionString("Default")));
-builder.Services.AddFrameworkAuth(options);          // NEW
+builder.Services.AddFrameworkAuth(options);
+builder.Services.AddFrameworkRateLimiting(options);   // NEW
 
 var app = builder.Build();
 
@@ -22,6 +23,7 @@ using (var scope = app.Services.CreateScope())
     SeedData.Seed(db);
 }
 
-app.UseFrameworkAuth();                              // NEW
+app.UseFrameworkRateLimiting();                       // NEW, above auth
+app.UseFrameworkAuth();
 app.MapControllers();
 app.Run();
