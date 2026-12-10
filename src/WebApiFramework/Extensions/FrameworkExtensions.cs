@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using WebApiFramework.Filters;
 using WebApiFramework.Middleware;
+using WebApiFramework.Models;
 
 namespace WebApiFramework.Extensions;
 
@@ -17,8 +19,6 @@ public static class FrameworkExtensions
         configure?.Invoke(options);
         builder.Services.AddSingleton(options);
 
-        // Controllers + our filters. We switch off ASP.NET's own automatic 400 response,
-        // so that our ValidationFilter gives the standard error shape instead.
         builder.Services.AddControllers(o =>
         {
             o.Filters.Add<EnvelopeFilter>();
@@ -33,17 +33,25 @@ public static class FrameworkExtensions
         return builder;
     }
 
-    /// <summary>Activates the framework.</summary>
+    /// <summary>Activates the framework.
+    /// Order: CorrelationId -> RequestLogging -> ErrorHandling -> (Swagger, RateLimiting, Auth) -> endpoints.
+    /// Logging wraps error handling, so the log shows the final status code the client receives.</summary>
     public static WebApplication UseFramework(this WebApplication app)
     {
         app.UseMiddleware<CorrelationIdMiddleware>();
+        app.UseMiddleware<RequestLoggingMiddleware>();
         app.UseMiddleware<ErrorHandlingMiddleware>();
-
-        // Member A adds RequestLogging and /health here in a later phase.
 
         // MERGE: app.UseFrameworkSwagger();
         // MERGE: app.UseFrameworkRateLimiting();
         // MERGE: app.UseFrameworkAuth();
+
+        // Health endpoint, free on install.
+        app.MapGet("/health", (HttpContext ctx) => Results.Ok(new ApiResponse<object>
+        {
+            Data = new { status = "Healthy", timeUtc = DateTime.UtcNow },
+            CorrelationId = ctx.GetCorrelationId()
+        }));
 
         return app;
     }
