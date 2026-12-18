@@ -27,7 +27,7 @@ builder.Services.AddRateLimiter(o =>
 {
     o.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(ctx =>
         RateLimitPartition.GetFixedWindowLimiter(ctx.Request.Headers["X-Api-Key"].ToString(), _ =>
-            new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromSeconds(60) }));
+            new FixedWindowRateLimiterOptions { PermitLimit = builder.Configuration.GetValue("RateLimit:PermitLimit", 10), Window = TimeSpan.FromSeconds(60) }));
     o.OnRejected = async (c, _) =>
     {
         c.HttpContext.Response.Headers["Retry-After"] = "60";
