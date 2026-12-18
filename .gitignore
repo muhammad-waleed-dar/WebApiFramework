@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 scratch/
 *.db
 nupkgs/
+
+*.db-shm
+*.db-wal

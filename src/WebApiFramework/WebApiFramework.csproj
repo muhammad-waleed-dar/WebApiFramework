@@ -7,6 +7,14 @@
     <RootNamespace>WebApiFramework</RootNamespace>
   </PropertyGroup>
 
+  <!-- NuGet package info (M10) -->
+  <PropertyGroup>
+    <PackageId>DI322.WebApiFramework</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Muhammad Waleed Dar;Khawaja Faizan Ijaz</Authors>
+    <Description>Reusable ASP.NET Core Web API framework: envelope, errors, validation, paging, auth, rate limiting, Swagger.</Description>
+  </PropertyGroup>
+
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
