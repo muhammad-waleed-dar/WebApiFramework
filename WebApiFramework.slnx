@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/DemoApi/DemoApi.csproj" />
+    <Project Path="src/PlainApi/PlainApi.csproj" />
     <Project Path="src/WebApiFramework/WebApiFramework.csproj" />
   </Folder>
 </Solution>
