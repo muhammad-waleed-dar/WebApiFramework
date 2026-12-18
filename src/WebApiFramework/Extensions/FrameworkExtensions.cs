@@ -35,11 +35,11 @@ public static class FrameworkExtensions
             o.Filters.Add<EnvelopeFilter>();
             o.Filters.Add<ValidationFilter>();
         })
-        .ConfigureApiBehaviorOptions(o => o.SuppressModelStateInvalidFilter = true);
+        .ConfigureApiBehaviorOptions(o => { o.SuppressModelStateInvalidFilter = true; o.SuppressMapClientErrors = true; });
 
-        // MERGE: builder.Services.AddFrameworkAuth(options);
-        // MERGE: builder.Services.AddFrameworkRateLimiting(options);
-        // MERGE: builder.Services.AddFrameworkSwagger(options);
+        builder.Services.AddFrameworkAuth(options);
+        builder.Services.AddFrameworkRateLimiting(options);
+        builder.Services.AddFrameworkSwagger(options);
 
         return builder;
     }
@@ -54,9 +54,9 @@ public static class FrameworkExtensions
         app.UseMiddleware<RequestLoggingMiddleware>();  // 2. logs the final result
         app.UseMiddleware<ErrorHandlingMiddleware>();   // 3. catches exceptions from everything below
 
-        // MERGE: app.UseFrameworkSwagger();
-        // MERGE: app.UseFrameworkRateLimiting();
-        // MERGE: app.UseFrameworkAuth();
+        app.UseFrameworkSwagger();
+        app.UseFrameworkRateLimiting();
+        app.UseFrameworkAuth();
 
         app.MapGet("/health", (HttpContext ctx) => Results.Ok(new ApiResponse<object>
         {
