@@ -70,3 +70,6 @@ Request pipeline order: CorrelationId, RequestLogging, ErrorHandling, Swagger, R
 - `src/DemoApi` demo API (Authors and Books) that uses the package
 - `src/PlainApi` the same Authors API written by hand, for the plain vs framework comparison
 - `benchmark/Bench` small load-test tool for the overhead measurement
+
+## If you change the framework code
+The DemoApi uses the packed copy, not the source. After editing `src/WebApiFramework`, delete the cached package (`~/.nuget/packages/di322.webapiframework`, or `%USERPROFILE%\.nuget\packages\di322.webapiframework` on Windows), run `dotnet pack src/WebApiFramework -c Release -o nupkgs` again, then rebuild.
