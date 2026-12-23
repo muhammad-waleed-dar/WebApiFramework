@@ -72,4 +72,4 @@ Request pipeline order: CorrelationId, RequestLogging, ErrorHandling, Swagger, R
 - `benchmark/Bench` small load-test tool for the overhead measurement
 
 ## If you change the framework code
-The DemoApi uses the packed copy, not the source. After editing `src/WebApiFramework`, delete the cached package (`~/.nuget/packages/di322.webapiframework`, or `%USERPROFILE%\.nuget\packages\di322.webapiframework` on Windows), run `dotnet pack src/WebApiFramework -c Release -o nupkgs` again, then rebuild.
+The DemoApi uses the packed copy, not the source. After editing `src/WebApiFramework`, delete the cached package (`~/.nuget/packages/di322.webapiframework`, or `%USERPROFILE%\.nuget\packages\di322.webapiframework` on Windows), run `dotnet pack src/WebApiFramework -c Release -o nupkgs` again, then rebuild. 
