@@ -1,4 +1,4 @@
-# WebApiFramework (DI-322 Project 1) 
+# WebApiFramework (DI-322 Project 1)  
   
 A reusable ASP.NET Core Web API framework, packaged as the NuGet package `DI322.WebApiFramework` 1.0.0, plus a demo API that uses it.
 
