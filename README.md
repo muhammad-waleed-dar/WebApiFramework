@@ -1,4 +1,4 @@
-# WebApiFramework
+# WebApiFramework 
 
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
 ![Package](https://img.shields.io/badge/NuGet-DI322.WebApiFramework_1.0.0-004880)
