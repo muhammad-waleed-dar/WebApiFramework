@@ -68,7 +68,7 @@ curl -i -H "X-Api-Key: demo-key-123" http://localhost:5200/api/authors/9999
 All of these were captured from the running demo.
 
 **Success, a paged list**
-```json
+```json 
 {
   "success": true,
   "data": {
