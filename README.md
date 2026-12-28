@@ -6,7 +6,7 @@
 
 **A reusable ASP.NET Core Web API framework, shipped as a NuGet package.** Two lines of setup give every endpoint the same response shape, the same error shape, correlation ids, validation, logging, paging, API key auth, rate limiting, Swagger and a health check.
 
-DI-322 Web Technologies, PUCIT. Project 1.
+DI-322 Web Technologies, PUCIT. Project 1. 
 
 ```csharp
 builder.AddFramework();
